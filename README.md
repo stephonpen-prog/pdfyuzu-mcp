@@ -1,16 +1,35 @@
 <div align="center">
   <a href="https://pdfyuzu.com/mcp/"><img src="./logo.png" alt="PDFYuzu" width="94"></a>
   <h1>PDFYuzu MCP · Local PDF MCP Server</h1>
-  <p><strong>Eight PDF tools for AI assistants, running on your computer.</strong></p>
+  <p><strong>Twelve PDF tools for AI assistants, running on your computer.</strong></p>
   <p>Node.js 24+ · Local stdio · No API key · Free for local use</p>
   <p><a href="https://pdfyuzu.com/mcp/install/">Setup in 15 languages</a> · <a href="https://pdfyuzu.com/zh-hans/mcp/install/">中文安装教程</a> · <a href="https://pdfyuzu.com/">Browser tools</a></p>
 </div>
 
 Give an MCP client a dedicated folder of working copies. PDFYuzu reads filenames from that folder and saves fresh outputs alongside the inputs. It runs without an HTTP server and does not upload documents.
 
+## Codex installation · v1.1.0
+
+[Download the Apple silicon Mac package](./pdfyuzu-codex-1.1.0-mac-arm64.zip) · [SHA-256](./pdfyuzu-codex-1.1.0-mac-arm64.zip.sha256)
+
+Requires Node.js 24+ and Codex CLI. Download both files into the same folder, open a terminal there and run:
+
+```sh
+shasum -a 256 -c pdfyuzu-codex-1.1.0-mac-arm64.zip.sha256
+unzip pdfyuzu-codex-1.1.0-mac-arm64.zip -d pdfyuzu-1.1.0
+cd pdfyuzu-1.1.0
+npm test
+codex mcp add pdfyuzu -- "$(node -p process.execPath)" "$PWD/launch.mjs"
+codex mcp get pdfyuzu
+```
+
+Stop if verification fails. Keep the extracted directory in place. Open a fresh Codex session. The launcher creates ~/PDFYuzu-Inbox on first use. To remove the connection run `codex mcp remove pdfyuzu`. The command registers the MCP server only. The plugin ZIP also includes the desktop manifest and skill for compatible hosts. It is independently distributed, with no directory approval claimed.
+
+For other systems use the Git checkout below and run the same Codex registration command from its root after npm ci. Native dependencies must support your system. Rebuild the Mac ZIP with Python 3 and `python3 build-plugin.py` after a clean npm ci on Apple silicon.
+
 ## Claude PDF tools
 
-Follow the [Claude Desktop guide](https://pdfyuzu.com/mcp/claude/) for macOS and Windows. Back up the existing configuration and merge only the new server entry. After restarting Claude, check for eight tools. Put two disposable copies in `inbox` and ask:
+Follow the [Claude Desktop guide](https://pdfyuzu.com/mcp/claude/) for macOS and Windows. Back up the existing configuration and merge only the new server entry. After restarting Claude, check for twelve tools. Put two disposable copies in `inbox` and ask:
 
 > Merge a.pdf and b.pdf in that order.
 
@@ -39,7 +58,7 @@ npm test
 node demo.mjs
 ```
 
-For installation without Git, use the [website package and configuration generator](https://pdfyuzu.com/mcp/install/).
+The separate website installer may supply the earlier eight-tool build. Use this repository or the attached v1.1.0 ZIP for all twelve tools.
 
 ## Connect a local MCP client
 
@@ -59,7 +78,7 @@ In clients using the `mcpServers` format, replace both example paths with absolu
 }
 ```
 
-Restart the client and check that eight tools appear. If Node is missing from the client’s PATH, replace `node` with the absolute path printed by `node -p "process.execPath"`.
+Restart the client and check that twelve tools appear. If Node is missing from the client’s PATH, replace `node` with the absolute path printed by `node -p "process.execPath"`.
 
 ## Tool reference
 
@@ -75,6 +94,12 @@ Use plain filenames. Page numbers start at 1. Each result includes new filenames
 | `images_to_pdf` | `{"files":["a.jpg","b.png"]}` | One page per image |
 | `pdf_to_images` | `{"file":"a.pdf","format":"jpg","pages":[1]}` | JPG or PNG files |
 | `compress_pdf` | `{"file":"a.pdf"}` | A new file only if smaller |
+| `number_pdf` | `{"file":"a.pdf","startPage":3,"firstNumber":1,"position":"bottom"}` | Keep first two pages unnumbered |
+| `booklet_pdf` | `{"file":"a.pdf","paper":"A4","binding":"left"}` | A4 landscape sheets for folding to A5 |
+| `resize_pdf` | `{"file":"a.pdf","paper":"Letter","landscape":true}` | Center, scale and preserve proportions |
+| `redact_pdf` | `{"file":"a.pdf","confirmed":true,"regions":[{"page":1,"x":0.1,"y":0.2,"width":0.3,"height":0.1}]}` | Black out user-confirmed rectangles in a new image-only PDF |
+
+Use A3, A4, A5, Letter or Legal. Booklets pad to a multiple of four. Print double-sided, flip on short edge. Layout tools omit interactive forms and comments. Redaction coordinates are fractions of the visible page measured from the top left after rotation. Never copy example masks onto sensitive files. Review each rectangle first and inspect every exported page. Unmarked information remains visible. All text layers and interactive fields are discarded. The original remains unchanged.
 
 ## Privacy and limits
 
