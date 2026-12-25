@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://pdfyuzu.com/mcp/"><img src="./logo.png" alt="PDFYuzu" width="94"></a>
-  <h1>PDFYuzu MCP</h1>
+  <h1>PDFYuzu MCP · Local PDF MCP Server</h1>
   <p><strong>Eight PDF tools for AI assistants, running on your computer.</strong></p>
   <p>Node.js 24+ · Local stdio · No API key · Free for local use</p>
   <p><a href="https://pdfyuzu.com/mcp/install/">Setup in 15 languages</a> · <a href="https://pdfyuzu.com/zh-hans/mcp/install/">中文安装教程</a> · <a href="https://pdfyuzu.com/">Browser tools</a></p>
@@ -8,7 +8,17 @@
 
 Give an MCP client a dedicated folder of working copies. PDFYuzu reads filenames from that folder and saves fresh outputs alongside the inputs. It runs without an HTTP server and does not upload documents.
 
-## Try a three-step workflow
+## Claude PDF tools
+
+Follow the [Claude Desktop guide](https://pdfyuzu.com/mcp/claude/) for macOS and Windows. Back up the existing configuration and merge only the new server entry. After restarting Claude, check for eight tools. Put two disposable copies in `inbox` and ask:
+
+> Merge a.pdf and b.pdf in that order.
+
+Confirm that the proposed call is `merge_pdf` with `{"files":["a.pdf","b.pdf"]}`. Check the new PDF in the same folder. Your AI provider may receive the prompt, filenames and tool responses. For a client-independent check, run `npm test`.
+
+## PDF automation for developers
+
+[Read the workflow guide in 15 languages](https://pdfyuzu.com/mcp/developers/). The [Node.js example](./demo.mjs) connects over stdio and passes the returned filename from each step to the next. Check `response.isError` before parsing the output. Generated names change on each run.
 
 > Merge brief.pdf followed by budget.pdf. Stamp both pages with DRAFT, then export each watermarked page as a PNG.
 
