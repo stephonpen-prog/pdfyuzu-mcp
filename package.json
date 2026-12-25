@@ -1,0 +1,27 @@
+{
+ "name": "pdfyuzu-mcp",
+ "version": "1.0.0",
+ "type": "module",
+ "description": "Eight offline PDF tools for MCP over stdio",
+ "homepage": "https://pdfyuzu.com/mcp/",
+ "bin": {
+  "pdfyuzu-mcp": "server.mjs"
+ },
+ "files": [
+  "server.mjs"
+ ],
+ "engines": {
+  "node": ">=24"
+ },
+ "license": "UNLICENSED",
+ "scripts": {
+  "test": "node test.mjs"
+ },
+ "dependencies": {
+  "@modelcontextprotocol/sdk": "1.32.3",
+  "@napi-rs/canvas": "1.0.13",
+  "pdf-lib": "1.17.1",
+  "pdfjs-dist": "6.5.438",
+  "zod": "4.6.7"
+ }
+}
