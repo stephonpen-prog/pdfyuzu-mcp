@@ -122,3 +122,9 @@ Both guides are available in 15 languages.
 
 
 For a single-sided printer, [test manual duplex printing on four pages](https://pdfyuzu.com/guides/manual-duplex/) before printing the entire file. To keep slides in reading order without folding, use the [browser handout layout](https://pdfyuzu.com/guides/four-slides-handout/). Both workflows run in the browser and do not require installing the MCP server.
+
+## Browser or local MCP?
+
+For a one-off merge, try the browser with two sample pages. For repeat jobs, give the local server a folder of copies. The 45 browser tools and the 12 MCP tools cover different tasks. Your AI client may send prompts or tool results to its provider.
+
+[English](https://pdfyuzu.com/choose-pdf-tools/) · [Bahasa Indonesia](https://pdfyuzu.com/id/choose-pdf-tools/) · [हिन्दी](https://pdfyuzu.com/hi/choose-pdf-tools/) · [Português](https://pdfyuzu.com/pt/choose-pdf-tools/) · [简体中文](https://pdfyuzu.com/zh-hans/choose-pdf-tools/) · [繁體中文](https://pdfyuzu.com/zh-hant/choose-pdf-tools/) · [Español](https://pdfyuzu.com/es/choose-pdf-tools/) · [Français](https://pdfyuzu.com/fr/choose-pdf-tools/) · [Deutsch](https://pdfyuzu.com/de/choose-pdf-tools/) · [Italiano](https://pdfyuzu.com/it/choose-pdf-tools/) · [日本語](https://pdfyuzu.com/ja/choose-pdf-tools/) · [한국어](https://pdfyuzu.com/ko/choose-pdf-tools/) · [Türkçe](https://pdfyuzu.com/tr/choose-pdf-tools/) · [Русский](https://pdfyuzu.com/ru/choose-pdf-tools/) · [العربية](https://pdfyuzu.com/ar/choose-pdf-tools/)
