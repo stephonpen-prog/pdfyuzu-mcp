@@ -111,3 +111,11 @@ Use A3, A4, A5, Letter or Legal. Booklets pad to a multiple of four. Print doubl
 [Report an issue](https://github.com/stephonpen-prog/pdfyuzu-mcp/issues) · [Contact support](mailto:support@pdfyuzu.com). Please omit private documents and credentials.
 
 Free to install and use locally. Copyright PDFYuzu. No warranty.
+
+
+## Print layout checks
+
+- Before running `booklet_pdf`, [preview sheet order for left or right binding](https://pdfyuzu.com/guides/a5-booklet-on-a4/). Ten pages need three duplex sheets and two blank positions. Print one PDF page per side with short-edge flipping and disable booklet mode on the printer.
+- For `resize_pdf`, [check how Letter pages fit A4 without cropping](https://pdfyuzu.com/guides/resize-to-a4-without-cropping/). Keep the original if you need forms or comments.
+
+Both guides are available in 15 languages.
