@@ -119,3 +119,6 @@ Free to install and use locally. Copyright PDFYuzu. No warranty.
 - For `resize_pdf`, [check how Letter pages fit A4 without cropping](https://pdfyuzu.com/guides/resize-to-a4-without-cropping/). Keep the original if you need forms or comments.
 
 Both guides are available in 15 languages.
+
+
+For a single-sided printer, [test manual duplex printing on four pages](https://pdfyuzu.com/guides/manual-duplex/) before printing the entire file. To keep slides in reading order without folding, use the [browser handout layout](https://pdfyuzu.com/guides/four-slides-handout/). Both workflows run in the browser and do not require installing the MCP server.
